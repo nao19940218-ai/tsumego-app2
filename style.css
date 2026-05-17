@@ -1,0 +1,78 @@
+body {
+    margin: 0;
+    padding: 20px;
+    background-color: #f0f0f0;
+    font-family: sans-serif;
+    display: flex;
+    justify-content: center;
+}
+
+#app-container {
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+}
+
+#board-container {
+    background-color: #dcbc7c;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    display: inline-block;
+}
+
+/* 10路盤（10マス × 10マス）に変更 */
+#board {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    grid-template-rows: repeat(10, 1fr);
+    width: 90vw;
+    height: 90vw;
+    max-width: 450px;
+    max-height: 450px;
+    position: relative;
+}
+
+.intersection {
+    position: relative;
+    cursor: pointer;
+}
+
+.intersection::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: #000;
+}
+.intersection::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 1px;
+    height: 100%;
+    background-color: #000;
+}
+
+.stone {
+    position: absolute;
+    top: 10%;
+    left: 10%;
+    width: 80%;
+    height: 80%;
+    border-radius: 50%;
+    z-index: 10;
+    box-shadow: 1px 2px 4px rgba(0,0,0,0.3);
+}
+
+.black {
+    background: radial-gradient(circle at 30% 30%, #555, #000);
+}
+
+.white {
+    background: radial-gradient(circle at 30% 30%, #fff, #ccc);
+    border: 1px solid #aaa;
+}
